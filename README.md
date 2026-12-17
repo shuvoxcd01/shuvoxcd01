@@ -34,40 +34,44 @@ LEVEL 7 · 7+ years in the ML arcade · Native: Bengali · Also speaks: English,
 > inventory
 ```
 
-### 🎒 INVENTORY
+### 🎒 INVENTORY · skills & tools
 
 <div align="center">
 
 <img src="https://skillicons.dev/icons?i=py,pytorch,tensorflow,sklearn,opencv,aws,docker,linux&perline=8&theme=dark" alt="Python, PyTorch, TensorFlow, scikit-learn, OpenCV, AWS, Docker, Linux"/><br/>
 <img src="https://skillicons.dev/icons?i=cpp,c,java,ts,git,github,vscode,latex&perline=8&theme=dark" alt="C++, C, Java, TypeScript, Git, GitHub, VS Code, LaTeX"/>
 
-| SLOT | ITEM | EFFECT |
-|:---:|:---|:---|
-| 🗡️ | **Policy Gradient Sword** | +99 to reinforcement learning. Occasionally explodes (high variance). |
-| 🔮 | **Orb of Large Language Models** | Grants the power to make text talk back. |
-| ♟️ | **Ivory Knight** | Moves in an L. Nobody knows why. Required for every side quest. |
-| 🧬 | **Evolution Amulet** | Breeds a population of agents. Only the fittest get to push to `main`. |
-| 🕸️ | **Scroll of the Semantic Web** | Ontologies, SPARQL, triples. Very powerful, very hard to read. |
-| ☕ | **Infinite Tea** | Restores 10 HP per cup. Respawns every morning. |
+| Skill | What I do with it |
+|:---|:---|
+| 🎮 **Reinforcement learning** | My favourite. Deep RL, policy gradients, TD and Monte Carlo methods, and agents that learn to play games. |
+| 💬 **Large language models** | Building applications on LLMs for natural-language understanding and generation. |
+| 👁️ **Computer vision** | Image models, from style transfer to a camera-based attendance system. |
+| 🗣️ **Conversational AI** | Assistants and chat systems that hold a conversation. |
+| 🧬 **Evolutionary algorithms** | Population-based training: evolving many agents and keeping the best. |
+| 🕸️ **Semantic web** | Knowledge graphs with ontologies, Protégé and SPARQL. |
+| 📊 **ML foundations** | Probability, feature engineering and classic machine learning. |
+| ☁️ **Model deployment** | Deploying and running ML models on AWS. |
 
 </div>
 
 <img src="assets/divider.svg" width="100%" alt=""/>
 
-## 🏆 CERTIFICATIONS & HONORS
+## 🏆 ACHIEVEMENTS
+
+> Four certifications, one academic honor, and some volunteer teaching.
 
 <div align="center">
-<img src="assets/achievements.svg" alt="Certifications and honors: Fundamentals of Reinforcement Learning; Prediction and Control with Function Approximation; A Complete Reinforcement Learning System (Capstone); Hugging Face Deep Reinforcement Learning Course; Code in Place Section Leader; Dean's List Honors" width="100%"/>
+<img src="assets/achievements.svg" alt="Achievements: four reinforcement learning certifications (Fundamentals of Reinforcement Learning; Prediction and Control with Function Approximation; A Complete Reinforcement Learning System (Capstone); Hugging Face Deep Reinforcement Learning Course), Dean's List Honors, and volunteering as a Code in Place Section Leader" width="100%"/>
 </div>
 
-| | Certification / honor | Issued by | What it covered |
-|:---:|:---|:---|:---|
-| 🏆 | **Fundamentals of Reinforcement Learning** | Coursera · University of Alberta | MDPs, value functions, Bellman equations, dynamic programming |
-| 🏆 | **Prediction and Control with Function Approximation** | Coursera · University of Alberta | Scaling RL beyond lookup tables with function approximation |
-| 🏆 | **A Complete Reinforcement Learning System (Capstone)** | Coursera · University of Alberta | Designing, building and tuning a full RL agent end to end |
-| 🏆 | **Hugging Face Deep Reinforcement Learning Course** | Hugging Face | Training deep RL agents and sharing them on the Hub |
-| ⭐ | **Code in Place Section Leader** | Stanford Code in Place | Teaching a section of first-time programmers |
-| ⭐ | **Dean's List Honors** | — | Academic award for top grades |
+| Type | Name | From | What it is |
+|:---|:---|:---|:---|
+| 🏆 Certification | **Fundamentals of Reinforcement Learning** | Coursera · University of Alberta | MDPs, value functions, Bellman equations, dynamic programming |
+| 🏆 Certification | **Prediction and Control with Function Approximation** | Coursera · University of Alberta | Scaling RL beyond lookup tables with function approximation |
+| 🏆 Certification | **A Complete Reinforcement Learning System (Capstone)** | Coursera · University of Alberta | Designing, building and tuning a full RL agent end to end |
+| 🏆 Certification | **Hugging Face Deep Reinforcement Learning Course** | Hugging Face | Training deep RL agents and sharing them on the Hub |
+| ⭐ Honor | **Dean's List Honors** | — | Academic award for top grades |
+| 🤝 Volunteering | **Code in Place Section Leader** | Stanford Code in Place | Volunteered to teach a small section of beginners learning to program in Stanford's free online course |
 
 <img src="assets/divider.svg" width="100%" alt=""/>
 
