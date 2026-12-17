@@ -57,13 +57,18 @@ SPECIAL_MOVES = [
 # ---------------------------------------------------------------------------
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
-MONO = "'Courier New', Courier, monospace"
+# Images in a README cannot load web fonts, so small text uses each OS's
+# monospace. Sans monospaces read as "terminal"; Courier read as typewriter.
+# Headings are drawn as pixel lettering (pixel_text) and need no font at all.
+MONO = "Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace"
 
 FONT = {
     "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
     "C": ["01111", "10000", "10000", "10000", "10000", "10000", "01111"],
     "E": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
     "H": ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+    "L": ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
+    "M": ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
     "I": ["11111", "00100", "00100", "00100", "00100", "00100", "11111"],
     "N": ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
     "O": ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
@@ -73,6 +78,8 @@ FONT = {
     "T": ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
     "U": ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
     "V": ["10001", "10001", "10001", "10001", "10001", "01010", "00100"],
+    "Y": ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
+    "-": ["00000", "00000", "00000", "01110", "00000", "00000", "00000"],
     " ": ["00000"] * 7,
 }
 
@@ -303,6 +310,7 @@ def player_card():
     pw = len(PORTRAIT[0]) * psize
     px, py = 46, 96
 
+    heading = "- PLAYER SELECT -"
     rows = []
     bx, by = 330, 120
     seg_w, seg_gap, segs = 14, 3, 20
@@ -345,7 +353,7 @@ text{{font-family:{MONO};font-weight:bold}}
 <rect width="{w}" height="{h + 80}" fill="{BG}"/>
 <rect x="8" y="8" width="{w - 16}" height="{h + 64}" fill="none" stroke="{FRAME}" stroke-width="4"/>
 <rect x="16" y="16" width="{w - 32}" height="{h + 48}" fill="none" stroke="{FRAME}" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="6 6"/>
-<text x="{w // 2}" y="54" fill="{MAGENTA}" font-size="24" text-anchor="middle" letter-spacing="6">- PLAYER SELECT -</text>
+{pixel_text(heading, (w - pixel_text_width(heading, 3)) // 2, 34, 3, MAGENTA)}
 <rect x="{px - 14}" y="{py - 14}" width="{pw + 28}" height="{len(PORTRAIT) * psize + 28}" fill="{PANEL}" stroke="{FRAME}" stroke-width="3"/>
 <g class="bob">{pixels(PORTRAIT, px, py, psize, colours=PORTRAIT_COLOURS)}</g>
 <text x="40" y="{py + len(PORTRAIT) * psize + 40}" fill="{MAGENTA}" font-size="13">SPECIAL MOVES</text>
@@ -434,7 +442,7 @@ text{{font-family:{MONO};font-weight:bold}}
 @keyframes fl{{from{{opacity:.9}}to{{opacity:1}}}}
 </style>
 <rect width="{w}" height="{h}" fill="{BG}"/>
-<text x="24" y="40" fill="{MAGENTA}" font-size="20" letter-spacing="3">ACHIEVEMENTS</text>
+{pixel_text("ACHIEVEMENTS", 24, 22, 3, MAGENTA)}
 <text x="{w - 24}" y="40" fill="{GREEN}" font-size="16" text-anchor="end">{len(ACHIEVEMENTS)}/{len(ACHIEVEMENTS)} UNLOCKED</text>
 {''.join(cards)}
 <g class="blink"><text x="{w // 2}" y="{h - 12}" fill="{YELLOW}" font-size="12" text-anchor="middle">★ 100% COMPLETION ★</text></g>
