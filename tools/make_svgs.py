@@ -28,7 +28,7 @@ ACHIEVEMENTS = [  # (title lines, issuer, kind, icon, colour)
     (["PREDICTION AND CONTROL WITH", "FUNCTION APPROXIMATION"], "COURSERA · U. OF ALBERTA", "CERTIFICATION", "trophy", "#00e5ff"),
     (["A COMPLETE REINFORCEMENT", "LEARNING SYSTEM (CAPSTONE)"], "COURSERA · U. OF ALBERTA", "CERTIFICATION", "trophy", "#ff2bd6"),
     (["HUGGING FACE DEEP", "REINFORCEMENT LEARNING", "COURSE"], "HUGGING FACE", "CERTIFICATION", "trophy", "#ffd400"),
-    (["CODE IN PLACE", "SECTION LEADER"], "STANFORD CODE IN PLACE", "CERTIFICATION", "star", "#ff7a00"),
+    (["CODE IN PLACE", "SECTION LEADER"], "STANFORD CODE IN PLACE", "VOLUNTEERING", "star", "#ff7a00"),
     (["DEAN'S LIST HONORS"], "ACADEMIC AWARD", "HONOR", "star", "#c9c2ff"),
 ]
 SPECIAL_MOVES = [
@@ -400,7 +400,7 @@ def achievements():
 {title_lines}
 <text x="{x + 16}" y="{y + ch - 12}" fill="{col}" font-size="11">✔ UNLOCKED</text>
 </g>""")
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Achievements board: five certifications and Dean's List honors">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Achievements: four reinforcement learning certifications, Dean's List honors, and volunteer teaching as a Code in Place section leader">
 <defs>{scanlines_defs(w, h)}</defs>
 <style>
 text{{font-family:{MONO};font-weight:bold}}
@@ -414,7 +414,7 @@ text{{font-family:{MONO};font-weight:bold}}
 @keyframes fl{{from{{opacity:.9}}to{{opacity:1}}}}
 </style>
 <rect width="{w}" height="{h}" fill="#07021a"/>
-<text x="24" y="40" fill="#ffd400" font-size="20" letter-spacing="3">CERTIFICATIONS &amp; HONORS</text>
+<text x="24" y="40" fill="#ffd400" font-size="20" letter-spacing="3">ACHIEVEMENTS</text>
 <text x="{w - 24}" y="40" fill="#39ff14" font-size="16" text-anchor="end">{len(ACHIEVEMENTS)}/{len(ACHIEVEMENTS)} UNLOCKED</text>
 {''.join(cards)}
 <g class="blink"><text x="{w // 2}" y="{h - 12}" fill="#ffffff" font-size="12" text-anchor="middle">★ 100% COMPLETION ★</text></g>
