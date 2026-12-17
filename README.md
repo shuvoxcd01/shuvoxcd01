@@ -161,8 +161,8 @@ LEVEL 7 · 7+ years in the ML arcade · Native: Bengali · Also speaks: English,
 
 <img src="https://raw.githubusercontent.com/shuvoxcd01/shuvoxcd01/output/snake-neon.svg" alt="A snake eating my GitHub contribution graph" width="100%"/>
 
-<img src="https://github-readme-stats.vercel.app/api?username=shuvoxcd01&show_icons=true&count_private=true&hide_border=true&bg_color=07021a&title_color=ff2bd6&text_color=c9c2ff&icon_color=39ff14&custom_title=PLAYER%201%20STATS" height="165" alt="GitHub stats"/>
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=shuvoxcd01&layout=compact&hide_border=true&bg_color=07021a&title_color=ff2bd6&text_color=c9c2ff&custom_title=POWER-UPS%20COLLECTED" height="165" alt="Top languages"/>
+<img src="https://github-readme-stats.vercel.app/api?username=shuvoxcd01&show_icons=true&count_private=true&hide_border=true&bg_color=0d1117&title_color=ff2bd6&text_color=c9c2ff&icon_color=00e5ff&custom_title=PLAYER%201%20STATS" height="165" alt="GitHub stats"/>
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=shuvoxcd01&layout=compact&langs_count=4&hide_border=true&bg_color=0d1117&title_color=ff2bd6&text_color=c9c2ff&custom_title=POWER-UPS%20COLLECTED" height="165" alt="Top languages"/>
 
 </div>
 
@@ -174,15 +174,15 @@ LEVEL 7 · 7+ years in the ML arcade · Native: Bengali · Also speaks: English,
 
 **Press a button to join the party:**
 
-[![LinkedIn](https://img.shields.io/badge/LINKEDIN-07021a?style=for-the-badge&logo=linkedin&logoColor=00e5ff)](https://www.linkedin.com/in/falgunidasshuvo/)
-[![X](https://img.shields.io/badge/TWITTER-07021a?style=for-the-badge&logo=x&logoColor=ffffff)](https://twitter.com/shuvoxcd01)
-[![Hugging Face](https://img.shields.io/badge/HUGGING_FACE-07021a?style=for-the-badge&logo=huggingface&logoColor=ffd400)](https://huggingface.co/Falguni)
-[![Stack Overflow](https://img.shields.io/badge/STACK_OVERFLOW-07021a?style=for-the-badge&logo=stackoverflow&logoColor=ff7a00)](https://stackoverflow.com/users/5542725/falguni-das-shuvo)
-[![Medium](https://img.shields.io/badge/MEDIUM-07021a?style=for-the-badge&logo=medium&logoColor=39ff14)](https://medium.com/@falguni.shuvo)
+[![LinkedIn](https://img.shields.io/badge/LINKEDIN-0d1117?style=for-the-badge&logo=linkedin&logoColor=00e5ff)](https://www.linkedin.com/in/falgunidasshuvo/)
+[![X](https://img.shields.io/badge/TWITTER-0d1117?style=for-the-badge&logo=x&logoColor=ffffff)](https://twitter.com/shuvoxcd01)
+[![Hugging Face](https://img.shields.io/badge/HUGGING_FACE-0d1117?style=for-the-badge&logo=huggingface&logoColor=ffd400)](https://huggingface.co/Falguni)
+[![Stack Overflow](https://img.shields.io/badge/STACK_OVERFLOW-0d1117?style=for-the-badge&logo=stackoverflow&logoColor=ff2bd6)](https://stackoverflow.com/users/5542725/falguni-das-shuvo)
+[![Medium](https://img.shields.io/badge/MEDIUM-0d1117?style=for-the-badge&logo=medium&logoColor=ffffff)](https://medium.com/@falguni.shuvo)
 
 <br/>
 
-<img src="https://komarev.com/ghpvc/?username=shuvoxcd01&label=PLAYERS%20WHO%20PRESSED%20START&color=ff2bd6&style=for-the-badge" alt="Visitor counter"/>
+<img src="https://komarev.com/ghpvc/?username=shuvoxcd01&label=PLAYERS%20WHO%20PRESSED%20START&color=ff2bd6&labelColor=0d1117&style=for-the-badge" alt="Visitor counter"/>
 
 ```text
  ██████   █████  ███    ███ ███████      ██████  ██    ██ ███████ ██████  ██████
