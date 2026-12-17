@@ -13,23 +13,40 @@ import random
 from html import escape
 from pathlib import Path
 
+# ---------------------------------------------------------------- PALETTE ---
+# Three accents, each with one job, plus two status colours and neutrals.
+# Keep new art inside this list so the page reads as one system.
+BG = "#0d1117"        # matches GitHub's dark theme, so the images sit flush
+PANEL = "#120a33"     # card interiors
+TRACK = "#1d1440"     # empty bar segments
+FRAME = "#7b5cff"     # borders and decoration only, never text
+TEXT = "#c9c2ff"      # body text
+DIM = "#a08cff"       # small print (6.9:1 on BG)
+WHITE = "#ffffff"
+MAGENTA = "#ff2bd6"   # brand: headings and the hero
+CYAN = "#00e5ff"      # information: labels, certifications, skill bars
+YELLOW = "#ffd400"    # rewards: scores, levels, honors
+GREEN = "#39ff14"     # status: unlocked / done
+RED = "#ff3355"       # status: danger (bugs, the sleep bar)
+
 # ----------------------------------------------------------------- CONFIG ---
 YEARS_OF_XP = "7"  # years of professional experience (since Aug 2019)
 STATS = [  # (label, value out of 100, bar colour)
-    ("REINFORCEMENT LEARNING", 99, "#39ff14"),
-    ("CHESS ENGINE TINKERING", 90, "#00e5ff"),
-    ("LLM WHISPERING", 86, "#ff2bd6"),
-    ("BUG SQUASHING", 78, "#ffd400"),
-    ("PATIENCE FOR TRAINING RUNS", 64, "#ff7a00"),
-    ("SLEEP SCHEDULE", 9, "#ff3355"),
+    ("REINFORCEMENT LEARNING", 99, CYAN),
+    ("CHESS ENGINE TINKERING", 90, CYAN),
+    ("LLM WHISPERING", 86, CYAN),
+    ("BUG SQUASHING", 78, CYAN),
+    ("PATIENCE FOR TRAINING RUNS", 64, CYAN),
+    ("SLEEP SCHEDULE", 9, RED),
 ]
-ACHIEVEMENTS = [  # (title lines, issuer, kind, icon, colour)
-    (["FUNDAMENTALS OF", "REINFORCEMENT LEARNING"], "COURSERA · U. OF ALBERTA", "CERTIFICATION", "trophy", "#39ff14"),
-    (["PREDICTION AND CONTROL WITH", "FUNCTION APPROXIMATION"], "COURSERA · U. OF ALBERTA", "CERTIFICATION", "trophy", "#00e5ff"),
-    (["A COMPLETE REINFORCEMENT", "LEARNING SYSTEM (CAPSTONE)"], "COURSERA · U. OF ALBERTA", "CERTIFICATION", "trophy", "#ff2bd6"),
-    (["HUGGING FACE DEEP", "REINFORCEMENT LEARNING", "COURSE"], "HUGGING FACE", "CERTIFICATION", "trophy", "#ffd400"),
-    (["CODE IN PLACE", "SECTION LEADER"], "STANFORD CODE IN PLACE", "VOLUNTEERING", "star", "#ff7a00"),
-    (["DEAN'S LIST HONORS"], "ACADEMIC AWARD", "HONOR", "star", "#c9c2ff"),
+KIND_COLOURS = {"CERTIFICATION": CYAN, "HONOR": YELLOW, "VOLUNTEERING": MAGENTA}
+ACHIEVEMENTS = [  # (title lines, issuer, kind, icon); colour comes from kind
+    (["FUNDAMENTALS OF", "REINFORCEMENT LEARNING"], "COURSERA · U. OF ALBERTA", "CERTIFICATION", "trophy"),
+    (["PREDICTION AND CONTROL WITH", "FUNCTION APPROXIMATION"], "COURSERA · U. OF ALBERTA", "CERTIFICATION", "trophy"),
+    (["A COMPLETE REINFORCEMENT", "LEARNING SYSTEM (CAPSTONE)"], "COURSERA · U. OF ALBERTA", "CERTIFICATION", "trophy"),
+    (["HUGGING FACE DEEP", "REINFORCEMENT LEARNING", "COURSE"], "HUGGING FACE", "CERTIFICATION", "trophy"),
+    (["CODE IN PLACE", "SECTION LEADER"], "STANFORD CODE IN PLACE", "VOLUNTEERING", "star"),
+    (["DEAN'S LIST HONORS"], "ACADEMIC AWARD", "HONOR", "star"),
 ]
 SPECIAL_MOVES = [
     "POLICY GRADIENT PUNCH",
@@ -40,13 +57,18 @@ SPECIAL_MOVES = [
 # ---------------------------------------------------------------------------
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
-MONO = "'Courier New', Courier, monospace"
+# Images in a README cannot load web fonts, so small text uses each OS's
+# monospace. Sans monospaces read as "terminal"; Courier read as typewriter.
+# Headings are drawn as pixel lettering (pixel_text) and need no font at all.
+MONO = "Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace"
 
 FONT = {
     "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
     "C": ["01111", "10000", "10000", "10000", "10000", "10000", "01111"],
     "E": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
     "H": ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+    "L": ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
+    "M": ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
     "I": ["11111", "00100", "00100", "00100", "00100", "00100", "11111"],
     "N": ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
     "O": ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
@@ -56,6 +78,8 @@ FONT = {
     "T": ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
     "U": ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
     "V": ["10001", "10001", "10001", "10001", "10001", "01010", "00100"],
+    "Y": ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
+    "-": ["00000", "00000", "00000", "01110", "00000", "00000", "00000"],
     " ": ["00000"] * 7,
 }
 
@@ -121,8 +145,8 @@ PORTRAIT = [
     "...ppp...ppp...",
 ]
 PORTRAIT_COLOURS = {
-    "y": "#ffd400", "c": "#00e5ff", "g": "#39ff14",
-    "w": "#ffffff", "m": "#ff2bd6", "p": "#7b5cff",
+    "y": YELLOW, "c": CYAN, "g": GREEN,
+    "w": WHITE, "m": MAGENTA, "p": FRAME,
 }
 
 
@@ -181,10 +205,10 @@ def pixel_text_width(text, size):
 def scanlines_defs(w, h):
     return (
         '<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">'
-        '<rect width="4" height="2" fill="#000" opacity="0.35"/></pattern>'
+        '<rect width="4" height="2" fill="#000" opacity="0.2"/></pattern>'
         '<radialGradient id="vignette" cx="50%" cy="50%" r="75%">'
         '<stop offset="60%" stop-color="#000" stop-opacity="0"/>'
-        '<stop offset="100%" stop-color="#000" stop-opacity="0.75"/></radialGradient>'
+        '<stop offset="100%" stop-color="#000" stop-opacity="0.5"/></radialGradient>'
     )
 
 
@@ -202,7 +226,7 @@ def title_screen():
     for _ in range(70):
         sx, sy = rnd.randrange(0, w), rnd.randrange(30, h - 10)
         s = rnd.choice([2, 2, 2, 3])
-        col = rnd.choice(["#ffffff", "#00e5ff", "#ff2bd6", "#ffd400"])
+        col = rnd.choice([WHITE, CYAN, MAGENTA, YELLOW])
         dur = rnd.choice([1.2, 1.8, 2.4, 3.0])
         delay = round(rnd.random() * 3, 2)
         stars.append(
@@ -221,8 +245,8 @@ def title_screen():
     for i in range(5):
         bx = i * 70
         bugs.append(
-            f'<g class="frameA">{pixels(BUG_A, bx, 0, bug_size, "#ff3355")}</g>'
-            f'<g class="frameB">{pixels(BUG_B, bx, 0, bug_size, "#ff3355")}</g>'
+            f'<g class="frameA">{pixels(BUG_A, bx, 0, bug_size, RED)}</g>'
+            f'<g class="frameB">{pixels(BUG_B, bx, 0, bug_size, RED)}</g>'
         )
 
     ps = "PRESS START"
@@ -233,7 +257,7 @@ def title_screen():
 <defs>
 {scanlines_defs(w, h)}
 <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0%" stop-color="#ffe600"/><stop offset="50%" stop-color="#ff7a00"/><stop offset="100%" stop-color="#ff2bd6"/>
+<stop offset="0%" stop-color="{YELLOW}"/><stop offset="100%" stop-color="{MAGENTA}"/>
 </linearGradient>
 <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
@@ -255,26 +279,26 @@ def title_screen():
 @keyframes fl{{from{{opacity:.9}}to{{opacity:1}}}}
 text{{font-family:{MONO};font-weight:bold}}
 </style>
-<rect width="{w}" height="{h}" fill="#07021a"/>
+<rect width="{w}" height="{h}" fill="{BG}"/>
 {''.join(stars)}
-<text x="24" y="26" fill="#ff3355" font-size="15">1UP</text>
-<text x="24" y="44" fill="#fff" font-size="15">000042</text>
-<text x="{w // 2}" y="26" fill="#ff3355" font-size="15" text-anchor="middle">HI-SCORE</text>
-<text x="{w // 2}" y="44" fill="#fff" font-size="15" text-anchor="middle">999999</text>
-<text x="{w - 24}" y="26" fill="#ff3355" font-size="15" text-anchor="end">2UP</text>
-<text x="{w - 24}" y="44" fill="#fff" font-size="15" text-anchor="end">000000</text>
-<g opacity="0.9">{pixel_text(title, tx + 6, ty + 6, size, "#00e5ff")}</g>
+<text x="24" y="26" fill="{MAGENTA}" font-size="15">1UP</text>
+<text x="24" y="44" fill="{WHITE}" font-size="15">000042</text>
+<text x="{w // 2}" y="26" fill="{MAGENTA}" font-size="15" text-anchor="middle">HI-SCORE</text>
+<text x="{w // 2}" y="44" fill="{WHITE}" font-size="15" text-anchor="middle">999999</text>
+<text x="{w - 24}" y="26" fill="{MAGENTA}" font-size="15" text-anchor="end">2UP</text>
+<text x="{w - 24}" y="44" fill="{WHITE}" font-size="15" text-anchor="end">000000</text>
+<g opacity="0.9">{pixel_text(title, tx + 6, ty + 6, size, CYAN)}</g>
 <g filter="url(#glow)">{pixel_text(title, tx, ty, size, "url(#sunset)")}</g>
-<text x="{w // 2}" y="{ty + 7 * size + 34}" fill="#00e5ff" font-size="20" text-anchor="middle" letter-spacing="3">FALGUNI DAS SHUVO</text>
-<text x="{w // 2}" y="{ty + 7 * size + 56}" fill="#ffd400" font-size="13" text-anchor="middle" letter-spacing="2">ML ENGINEER · RL WIZARD · CHESS GOBLIN · ATARI WHISPERER</text>
+<text x="{w // 2}" y="{ty + 7 * size + 34}" fill="{CYAN}" font-size="20" text-anchor="middle" letter-spacing="3">FALGUNI DAS SHUVO</text>
+<text x="{w // 2}" y="{ty + 7 * size + 56}" fill="{TEXT}" font-size="13" text-anchor="middle" letter-spacing="2">ML ENGINEER · RL WIZARD · CHESS GOBLIN · ATARI WHISPERER</text>
 <g transform="translate(0,{ty + 7 * size + 74})"><g class="march">{''.join(bugs)}</g></g>
-<g class="blink">{pixel_text(ps, (w - psw) // 2, h - 100, ps_size, "#ffffff")}</g>
+<g class="blink">{pixel_text(ps, (w - psw) // 2, h - 100, ps_size, WHITE)}</g>
 <g transform="translate(0,{h - 62})"><g class="hero">
-<rect x="16" y="-22" width="3" height="18" fill="#ff2bd6" class="zap"/>
-{pixels(ROBOT, 0, 0, 4, "#ff2bd6")}
+<rect x="16" y="-22" width="3" height="18" fill="{MAGENTA}" class="zap"/>
+{pixels(ROBOT, 0, 0, 4, MAGENTA)}
 </g></g>
-<text x="24" y="{h - 8}" fill="#7b5cff" font-size="12">© 1995–2026 SHUVO-SOFT</text>
-<text x="{w - 24}" y="{h - 8}" fill="#7b5cff" font-size="12" text-anchor="end">CREDIT 01</text>
+<text x="24" y="{h - 8}" fill="{DIM}" font-size="12">© 1995–2026 SHUVO-SOFT</text>
+<text x="{w - 24}" y="{h - 8}" fill="{DIM}" font-size="12" text-anchor="end">CREDIT 01</text>
 {crt_overlay(w, h)}
 </svg>
 """
@@ -286,6 +310,7 @@ def player_card():
     pw = len(PORTRAIT[0]) * psize
     px, py = 46, 96
 
+    heading = "- PLAYER SELECT -"
     rows = []
     bx, by = 330, 120
     seg_w, seg_gap, segs = 14, 3, 20
@@ -297,18 +322,18 @@ def player_card():
             on = s < filled
             boxes.append(
                 f'<rect x="{bx + s * (seg_w + seg_gap)}" y="{y + 8}" width="{seg_w}" '
-                f'height="12" fill="{col if on else "#1d1440"}"'
+                f'height="12" fill="{col if on else TRACK}"'
                 + (f' class="seg" style="animation-delay:{0.06 * s + 0.15 * i:.2f}s"' if on else "")
                 + "/>"
             )
         rows.append(
-            f'<text x="{bx}" y="{y}" fill="#c9c2ff" font-size="12" letter-spacing="1">{label}</text>'
+            f'<text x="{bx}" y="{y}" fill="{TEXT}" font-size="12" letter-spacing="1">{label}</text>'
             f'<text x="{bx + segs * (seg_w + seg_gap) + 10}" y="{y + 19}" fill="{col}" font-size="14">{val:>3}</text>'
             + "".join(boxes)
         )
 
     moves = "".join(
-        f'<text x="40" y="{py + len(PORTRAIT) * psize + 60 + i * 18}" fill="#ffd400" font-size="12">▸ {m}</text>'
+        f'<text x="40" y="{py + len(PORTRAIT) * psize + 60 + i * 18}" fill="{TEXT}" font-size="12">▸ {m}</text>'
         for i, m in enumerate(SPECIAL_MOVES)
     )
 
@@ -325,23 +350,23 @@ text{{font-family:{MONO};font-weight:bold}}
 .flicker{{animation:fl .15s infinite alternate}}
 @keyframes fl{{from{{opacity:.9}}to{{opacity:1}}}}
 </style>
-<rect width="{w}" height="{h + 80}" fill="#07021a"/>
-<rect x="8" y="8" width="{w - 16}" height="{h + 64}" fill="none" stroke="#7b5cff" stroke-width="4"/>
-<rect x="16" y="16" width="{w - 32}" height="{h + 48}" fill="none" stroke="#ff2bd6" stroke-width="2" stroke-dasharray="6 6"/>
-<text x="{w // 2}" y="54" fill="#ff2bd6" font-size="24" text-anchor="middle" letter-spacing="6">- PLAYER SELECT -</text>
-<rect x="{px - 14}" y="{py - 14}" width="{pw + 28}" height="{len(PORTRAIT) * psize + 28}" fill="#120a33" stroke="#00e5ff" stroke-width="3"/>
+<rect width="{w}" height="{h + 80}" fill="{BG}"/>
+<rect x="8" y="8" width="{w - 16}" height="{h + 64}" fill="none" stroke="{FRAME}" stroke-width="4"/>
+<rect x="16" y="16" width="{w - 32}" height="{h + 48}" fill="none" stroke="{FRAME}" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="6 6"/>
+{pixel_text(heading, (w - pixel_text_width(heading, 3)) // 2, 34, 3, MAGENTA)}
+<rect x="{px - 14}" y="{py - 14}" width="{pw + 28}" height="{len(PORTRAIT) * psize + 28}" fill="{PANEL}" stroke="{FRAME}" stroke-width="3"/>
 <g class="bob">{pixels(PORTRAIT, px, py, psize, colours=PORTRAIT_COLOURS)}</g>
-<text x="40" y="{py + len(PORTRAIT) * psize + 40}" fill="#ff7a00" font-size="13">SPECIAL MOVES</text>
+<text x="40" y="{py + len(PORTRAIT) * psize + 40}" fill="{MAGENTA}" font-size="13">SPECIAL MOVES</text>
 {moves}
-<text x="{bx}" y="92" fill="#fff" font-size="15">P1: SHUVO</text>
-<text x="{bx + 150}" y="92" fill="#39ff14" font-size="15">CLASS: RL MAGE</text>
-<text x="{bx + 340}" y="92" fill="#ffd400" font-size="15">LVL {YEARS_OF_XP}</text>
-<text x="{bx + 340}" y="108" fill="#ffd400" font-size="10">({YEARS_OF_XP}+ YRS XP)</text>
+<text x="{bx}" y="92" fill="{WHITE}" font-size="15">P1: SHUVO</text>
+<text x="{bx + 150}" y="92" fill="{CYAN}" font-size="15">CLASS: RL MAGE</text>
+<text x="{bx + 340}" y="92" fill="{YELLOW}" font-size="15">LVL {YEARS_OF_XP}</text>
+<text x="{bx + 340}" y="108" fill="{YELLOW}" font-size="10">({YEARS_OF_XP}+ YRS XP)</text>
 {''.join(rows)}
-<text x="{bx}" y="{by + len(STATS) * 36 + 16}" fill="#c9c2ff" font-size="12">HOME BASE: DHAKA, BANGLADESH</text>
-<text x="{bx}" y="{by + len(STATS) * 36 + 36}" fill="#c9c2ff" font-size="12">LANGUAGES: BENGALI (NATIVE) · ENGLISH · PYTHON</text>
-<text x="{bx}" y="{by + len(STATS) * 36 + 56}" fill="#c9c2ff" font-size="12">ALIGNMENT: CHAOTIC CURIOUS</text>
-<g class="blink"><text x="{w - 40}" y="{h + 56}" fill="#fff" font-size="14" text-anchor="end">▶ READY? (Y/N)</text></g>
+<text x="{bx}" y="{by + len(STATS) * 36 + 16}" fill="{TEXT}" font-size="12">HOME BASE: DHAKA, BANGLADESH</text>
+<text x="{bx}" y="{by + len(STATS) * 36 + 36}" fill="{TEXT}" font-size="12">LANGUAGES: BENGALI (NATIVE) · ENGLISH · PYTHON</text>
+<text x="{bx}" y="{by + len(STATS) * 36 + 56}" fill="{TEXT}" font-size="12">ALIGNMENT: CHAOTIC CURIOUS</text>
+<g class="blink"><text x="{w - 40}" y="{h + 56}" fill="{WHITE}" font-size="14" text-anchor="end">▶ READY? (Y/N)</text></g>
 {crt_overlay(w, h + 80)}
 </svg>
 """
@@ -349,15 +374,17 @@ text{{font-family:{MONO};font-weight:bold}}
 
 def divider():
     w, h = 840, 36
-    bug = pixels(BUG_A, 0, 0, 3, "#ff3355")
-    robot = pixels(ROBOT, 0, 0, 3, "#ff2bd6")
+    # The divider has no background, so it must read on GitHub's light and dark
+    # themes: violet pellets hold 4.3:1 against both, yellow only 1.4:1 on white.
+    bug = pixels(BUG_A, 0, 0, 3, RED)
+    robot = pixels(ROBOT, 0, 0, 3, MAGENTA)
     # Each pellet vanishes when the robot (running 20px -> 800px in 3s) reaches it.
     dots, frames = [], []
     for i, x in enumerate(range(70, 780, 24)):
         pct = round((x - 34) / 780 * 100, 1)
         frames.append(f"@keyframes e{i}{{0%,{pct}%{{opacity:1}}{pct + 0.1}%,100%{{opacity:0}}}}")
         dots.append(
-            f'<rect x="{x}" y="16" width="5" height="5" fill="#ffd400" '
+            f'<rect x="{x}" y="16" width="5" height="5" fill="{FRAME}" '
             f'style="animation:e{i} 3s linear infinite"/>'
         )
     dots, frames = "".join(dots), "".join(frames)
@@ -382,23 +409,24 @@ def achievements():
     rows_n = (len(ACHIEVEMENTS) + cols - 1) // cols
     h = top + rows_n * (ch + gap) + 30
     cards = []
-    for i, (title, issuer, kind, icon, col) in enumerate(ACHIEVEMENTS):
+    for i, (title, issuer, kind, icon) in enumerate(ACHIEVEMENTS):
+        col = KIND_COLOURS[kind]
         x = 24 + (i % cols) * (cw + gap)
         y = top + (i // cols) * (ch + gap)
         delay = 0.5 + i * 0.6
         grid = TROPHY if icon == "trophy" else STAR
         title_lines = "".join(
-            f'<text x="{x + 16}" y="{y + 88 + j * 17}" fill="#ffffff" font-size="13">{escape(line)}</text>'
+            f'<text x="{x + 16}" y="{y + 88 + j * 17}" fill="{WHITE}" font-size="13">{escape(line)}</text>'
             for j, line in enumerate(title)
         )
         cards.append(f"""<g class="card" style="animation-delay:{delay:.1f}s">
-<rect x="{x}" y="{y}" width="{cw}" height="{ch}" fill="#120a33" stroke="{col}" stroke-width="3"/>
-<rect x="{x + 12}" y="{y + 12}" width="56" height="52" fill="#07021a"/>
+<rect x="{x}" y="{y}" width="{cw}" height="{ch}" fill="{PANEL}" stroke="{col}" stroke-width="3"/>
+<rect x="{x + 12}" y="{y + 12}" width="56" height="52" fill="{BG}"/>
 <g class="shine" style="animation-delay:{delay + 0.3:.1f}s">{pixels(grid, x + 18, y + 16, 4, col)}</g>
 <text x="{x + 80}" y="{y + 32}" fill="{col}" font-size="12" letter-spacing="1">{kind}</text>
-<text x="{x + 80}" y="{y + 52}" fill="#c9c2ff" font-size="10">{escape(issuer)}</text>
+<text x="{x + 80}" y="{y + 52}" fill="{TEXT}" font-size="10">{escape(issuer)}</text>
 {title_lines}
-<text x="{x + 16}" y="{y + ch - 12}" fill="{col}" font-size="11">✔ UNLOCKED</text>
+<text x="{x + 16}" y="{y + ch - 12}" fill="{GREEN}" font-size="11">✔ UNLOCKED</text>
 </g>""")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Achievements: four reinforcement learning certifications, Dean's List honors, and volunteer teaching as a Code in Place section leader">
 <defs>{scanlines_defs(w, h)}</defs>
@@ -413,11 +441,11 @@ text{{font-family:{MONO};font-weight:bold}}
 .flicker{{animation:fl .15s infinite alternate}}
 @keyframes fl{{from{{opacity:.9}}to{{opacity:1}}}}
 </style>
-<rect width="{w}" height="{h}" fill="#07021a"/>
-<text x="24" y="40" fill="#ffd400" font-size="20" letter-spacing="3">ACHIEVEMENTS</text>
-<text x="{w - 24}" y="40" fill="#39ff14" font-size="16" text-anchor="end">{len(ACHIEVEMENTS)}/{len(ACHIEVEMENTS)} UNLOCKED</text>
+<rect width="{w}" height="{h}" fill="{BG}"/>
+{pixel_text("ACHIEVEMENTS", 24, 22, 3, MAGENTA)}
+<text x="{w - 24}" y="40" fill="{GREEN}" font-size="16" text-anchor="end">{len(ACHIEVEMENTS)}/{len(ACHIEVEMENTS)} UNLOCKED</text>
 {''.join(cards)}
-<g class="blink"><text x="{w // 2}" y="{h - 12}" fill="#ffffff" font-size="12" text-anchor="middle">★ 100% COMPLETION ★</text></g>
+<g class="blink"><text x="{w // 2}" y="{h - 12}" fill="{YELLOW}" font-size="12" text-anchor="middle">★ 100% COMPLETION ★</text></g>
 {crt_overlay(w, h)}
 </svg>
 """

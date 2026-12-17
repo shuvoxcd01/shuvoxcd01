@@ -1,7 +1,8 @@
 name: Feed the snake
 
 # Turns the contribution graph into a retro snake game and publishes the SVGs
-# to the `output` branch, which the README links to.
+# to the `output` branch, which the README links to. snake-neon.svg is shown
+# in GitHub's dark theme, snake-light.svg in the light theme.
 
 on:
   schedule:
@@ -24,6 +25,7 @@ jobs:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/snake-neon.svg?palette=github-dark&color_snake=#39ff14&color_dots=#120a33,#4b1d6b,#8a2be2,#ff2bd6,#ffd400
+            dist/snake-light.svg?palette=github-light&color_snake=#ff2bd6&color_dots=#ebedf0,#d8ccff,#a98bff,#7b5cff,#4b1d6b
 
       - name: Publish to the output branch
         uses: crazy-max/ghaction-github-pages@v4
