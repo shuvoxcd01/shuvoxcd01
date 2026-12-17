@@ -54,186 +54,104 @@ LEVEL 7 · 7+ years in the ML arcade · Native: Bengali · Also speaks: English,
 
 <img src="assets/divider.svg" width="100%" alt=""/>
 
-## 🏆 ACHIEVEMENTS UNLOCKED
+## 🏆 CERTIFICATIONS & HONORS
 
 <div align="center">
-<img src="assets/achievements.svg" alt="Trophy room: five reinforcement-learning and teaching certifications plus Dean's List honors" width="100%"/>
+<img src="assets/achievements.svg" alt="Certifications and honors: Fundamentals of Reinforcement Learning; Prediction and Control with Function Approximation; A Complete Reinforcement Learning System (Capstone); Hugging Face Deep Reinforcement Learning Course; Code in Place Section Leader; Dean's List Honors" width="100%"/>
 </div>
 
-> Open a trophy to read how it was earned.
-
-<details>
-<summary>🟩 <b>HELLO, BELLMAN</b> · <i>Fundamentals of Reinforcement Learning</i></summary>
-<br/>
-
-> **Quest:** Meet the Bellman equation, survive multi-armed bandits, and learn what a Markov Decision Process actually is.<br/>
-> **Reward:** +100G · the ability to say "value function" with a straight face.
-
-</details>
-
-<details>
-<summary>🟦 <b>NEAR-OPTIMAL</b> · <i>Prediction and Control with Function Approximation</i></summary>
-<br/>
-
-> **Quest:** The state space got too big for a table, so we hired a neural network.<br/>
-> **Reward:** +100G · generalisation unlocked. Occasionally, divergence also unlocked.
-
-</details>
-
-<details>
-<summary>🟪 <b>FINAL BOSS DEFEATED</b> · <i>A Complete Reinforcement Learning System (Capstone)</i></summary>
-<br/>
-
-> **Quest:** Build an agent end to end and actually land the thing.<br/>
-> **Reward:** +250G · the credits roll. There is no post-credits scene; you have to go and train more agents.
-
-</details>
-
-<details>
-<summary>🟨 <b>HUGGED BY A FACE</b> · <i>Hugging Face Deep Reinforcement Learning Course</i></summary>
-<br/>
-
-> **Quest:** Train deep RL agents and push them to the Hub for the world to play with.<br/>
-> **Reward:** +150G · 🤗 emoji privileges.
-
-</details>
-
-<details>
-<summary>🟧 <b>PARTY LEADER</b> · <i>Code in Place Section Leader</i></summary>
-<br/>
-
-> **Quest:** Lead a section of brand-new programmers through their very first `print("Hello, world")`.<br/>
-> **Reward:** +200G · the best XP in the game: watching someone else level up.
-
-</details>
-
-<details>
-<summary>⬜ <b>DEAN'S LIST</b> · <i>Dean's List Honors</i></summary>
-<br/>
-
-> **Quest:** Survive undergrad *and* look good doing it.<br/>
-> **Reward:** +150G · a gold star sticker (metaphorical).
-
-</details>
+| | Certification / honor | Issued by | What it covered |
+|:---:|:---|:---|:---|
+| 🏆 | **Fundamentals of Reinforcement Learning** | Coursera · University of Alberta | MDPs, value functions, Bellman equations, dynamic programming |
+| 🏆 | **Prediction and Control with Function Approximation** | Coursera · University of Alberta | Scaling RL beyond lookup tables with function approximation |
+| 🏆 | **A Complete Reinforcement Learning System (Capstone)** | Coursera · University of Alberta | Designing, building and tuning a full RL agent end to end |
+| 🏆 | **Hugging Face Deep Reinforcement Learning Course** | Hugging Face | Training deep RL agents and sharing them on the Hub |
+| ⭐ | **Code in Place Section Leader** | Stanford Code in Place | Teaching a section of first-time programmers |
+| ⭐ | **Dean's List Honors** | — | Academic award for top grades |
 
 <img src="assets/divider.svg" width="100%" alt=""/>
 
-## 🗺️ WORLD MAP · SELECT A STAGE
+## 🗺️ PROJECTS · SELECT A WORLD
 
-> Every repo is a level. Click a world to open it. Watch out for bosses.
+> My projects, grouped by theme. Each group is a "world", and ⭐ marks its flagship project.<br/>
+> **Click a world to expand it.**
 
 <details>
-<summary><b>🏰 WORLD 1 · THE CHESS KINGDOM</b> &nbsp;<code>♟ where it all began</code></summary>
+<summary><b>♟️ WORLD 1 · Chess engines</b> &nbsp;(5 projects)</summary>
 <br/>
 
-| STAGE | CARTRIDGE | WHAT HAPPENS |
+| | Project | What it is |
 |:---:|:---|:---|
-| 1-1 | [**Toddler**](https://github.com/shuvoxcd01/Toddler) | A very basic chess engine. Takes its first steps. Falls over. Adorable. |
-| 1-2 | [**CopyCat**](https://github.com/shuvoxcd01/CopyCat) | Learns chess by copying grandmasters (supervised learning). Imitation is the sincerest form of training. |
-| 1-3 | [**Chessica**](https://github.com/shuvoxcd01/Chessica) | A chess GUI, with LAN multiplayer. Retro couch co-op, but with a network cable. |
-| 1-4 | [**Eight-Queen-with-UCS**](https://github.com/shuvoxcd01/Eight-Queen-with-UCS) | Eight queens, zero fights. Solved with Uniform Cost Search. |
-| 👑 **BOSS** | [**KingSlayer**](https://github.com/shuvoxcd01/KingSlayer) | A chess engine with a name that tells you exactly what it wants. |
+| 1 | [**Toddler**](https://github.com/shuvoxcd01/Toddler) | A very basic chess engine, my first one |
+| 2 | [**CopyCat**](https://github.com/shuvoxcd01/CopyCat) | A chess engine that learns by imitating human games (supervised learning) |
+| 3 | [**Chessica**](https://github.com/shuvoxcd01/Chessica) | A chess GUI: play against an engine, or a friend over the local network |
+| 4 | [**Eight-Queen-with-UCS**](https://github.com/shuvoxcd01/Eight-Queen-with-UCS) | The eight-queens puzzle solved with Uniform Cost Search |
+| ⭐ | [**KingSlayer**](https://github.com/shuvoxcd01/KingSlayer) | My chess engine |
 
 </details>
 
 <details>
-<summary><b>👾 WORLD 2 · THE ATARI ARCADE</b> &nbsp;<code>🤖 robots playing retro games</code></summary>
+<summary><b>👾 WORLD 2 · AI that plays games</b> &nbsp;(5 projects)</summary>
 <br/>
 
-| STAGE | CARTRIDGE | WHAT HAPPENS |
+| | Project | What it is |
 |:---:|:---|:---|
-| 2-1 | [**CartPole_with_DQN**](https://github.com/shuvoxcd01/CartPole_with_DQN) | Balance a pole on a cart. The tutorial level of all RL. |
-| 2-2 | [**Atari_DQN**](https://github.com/shuvoxcd01/Atari_DQN) | An agent that plays Atari 2600 games with Deep Q-Learning. Yes, the robot gets to play the fun stuff. |
-| 2-3 | [**Atari_with_TF_Agents**](https://github.com/shuvoxcd01/Atari_with_TF_Agents) | More Atari, now powered by TF-Agents. |
-| 2-4 | [**Aruna**](https://github.com/shuvoxcd01/Aruna) | A bot built for the Lux AI Challenge. Multiplayer arena unlocked. |
-| 👑 **BOSS** | [**Valkyrie**](https://github.com/shuvoxcd01/Valkyrie) | A whole *population* of agents evolves to beat Atari. Survival of the fittest, 8-bit edition. |
+| 1 | [**CartPole_with_DQN**](https://github.com/shuvoxcd01/CartPole_with_DQN) | Solving CartPole with Deep Q-Networks |
+| 2 | [**Atari_DQN**](https://github.com/shuvoxcd01/Atari_DQN) | An agent that plays Atari 2600 games with Deep Q-Learning |
+| 3 | [**Atari_with_TF_Agents**](https://github.com/shuvoxcd01/Atari_with_TF_Agents) | Atari 2600 agents built with TensorFlow Agents |
+| 4 | [**Aruna**](https://github.com/shuvoxcd01/Aruna) | A Python bot for the Lux AI Challenge |
+| ⭐ | [**Valkyrie**](https://github.com/shuvoxcd01/Valkyrie) | Training Atari agents with a population-based (evolutionary) approach |
 
 </details>
 
 <details>
-<summary><b>🧪 WORLD 3 · THE RL LABORATORY</b> &nbsp;<code>📈 where agents are born</code></summary>
+<summary><b>🧪 WORLD 3 · Reinforcement learning libraries & environments</b> &nbsp;(7 projects)</summary>
 <br/>
 
-| STAGE | CARTRIDGE | WHAT HAPPENS |
+| | Project | What it is |
 |:---:|:---|:---|
-| 3-1 | [**tictactoe**](https://github.com/shuvoxcd01/tictactoe) | A Tic-Tac-Toe gym environment. Every hero needs a training dummy. |
-| 3-2 | [**Schrodingers-Dealer**](https://github.com/shuvoxcd01/Schrodingers-Dealer) | Blackjack solved with RL. The dealer is both winning and losing until observed. |
-| 3-3 | [**TD-Algorithm-Suite**](https://github.com/shuvoxcd01/TD-Algorithm-Suite) & [**MonteCarlo-Algorithm-Suite**](https://github.com/shuvoxcd01/MonteCarlo-Algorithm-Suite) | The classic spellbooks, transcribed by hand. |
-| 3-4 | [**RL-Worlds**](https://github.com/shuvoxcd01/RL-Worlds) | Build-your-own environments. A level editor, basically. |
-| 3-5 | [**Primates-Apparatus**](https://github.com/shuvoxcd01/Primates-Apparatus) | RL for Multiple Sequence Alignment. Biology, but make it a game. |
-| 👑 **BOSS** | [**GridMind**](https://github.com/shuvoxcd01/GridMind) ⭐ | A full library of RL algorithms. The final form of everything above. |
+| 1 | [**tictactoe**](https://github.com/shuvoxcd01/tictactoe) | A Tic-Tac-Toe environment for OpenAI Gym |
+| 2 | [**Schrodingers-Dealer**](https://github.com/shuvoxcd01/Schrodingers-Dealer) | A Blackjack solver using reinforcement learning |
+| 3 | [**TD-Algorithm-Suite**](https://github.com/shuvoxcd01/TD-Algorithm-Suite) | A suite of Temporal-Difference algorithms |
+| 4 | [**MonteCarlo-Algorithm-Suite**](https://github.com/shuvoxcd01/MonteCarlo-Algorithm-Suite) | A suite of Monte Carlo RL algorithms |
+| 5 | [**RL-Worlds**](https://github.com/shuvoxcd01/RL-Worlds) | Environments for reinforcement learning |
+| 6 | [**Primates-Apparatus**](https://github.com/shuvoxcd01/Primates-Apparatus) | An RL-based approach to Multiple Sequence Alignment |
+| ⭐ | [**GridMind**](https://github.com/shuvoxcd01/GridMind) | A library of reinforcement learning algorithms |
 
 </details>
 
 <details>
-<summary><b>🧠 WORLD 4 · THE MIND PALACE</b> &nbsp;<code>💬 knowledge, language & talking machines</code></summary>
+<summary><b>🧠 WORLD 4 · Knowledge graphs, LLMs & AI tools</b> &nbsp;(5 projects)</summary>
 <br/>
 
-| STAGE | CARTRIDGE | WHAT HAPPENS |
+| | Project | What it is |
 |:---:|:---|:---|
-| 4-1 | [**Parrot**](https://github.com/shuvoxcd01/Parrot) | Ontology-based text acquisition. Squawks in triples. |
-| 4-2 | [**Medical-Knowledge-Base**](https://github.com/shuvoxcd01/Medical-Knowledge-Base) | Diseases, symptoms and physicians, all linked up. |
-| 4-3 | [**KIA**](https://github.com/shuvoxcd01/KIA) | A Knowledge & Inference-based Assistant. |
-| 4-4 | [**SynapTwig**](https://github.com/shuvoxcd01/SynapTwig) | A tiny web server that runs a neural network. Pocket-sized brain. |
-| 👑 **BOSS** | [**simply-dev**](https://github.com/shuvoxcd01/simply-dev) | One command summons a whole party of AI agents for your codebase. |
+| 1 | [**Parrot**](https://github.com/shuvoxcd01/Parrot) | Ontology-based text acquisition |
+| 2 | [**Medical-Knowledge-Base**](https://github.com/shuvoxcd01/Medical-Knowledge-Base) | A knowledge base linking diseases, symptoms and physicians |
+| 3 | [**KIA**](https://github.com/shuvoxcd01/KIA) | A Knowledge & Inference-based Assistant |
+| 4 | [**SynapTwig**](https://github.com/shuvoxcd01/SynapTwig) | A tiny web server that runs a neural network |
+| ⭐ | [**simply-dev**](https://github.com/shuvoxcd01/simply-dev) | Generates a full team of AI agents for a Claude Code project from one command |
 
 </details>
 
 <details>
-<summary><b>🍄 SECRET WORLD · BONUS STAGES</b> &nbsp;<code>🔒 you found it!</code></summary>
+<summary><b>🍄 BONUS WORLD · Small fun builds</b> &nbsp;(4 projects)</summary>
 <br/>
 
-| STAGE | CARTRIDGE | WHAT HAPPENS |
+| | Project | What it is |
 |:---:|:---|:---|
-| ★-1 | [**NST**](https://github.com/shuvoxcd01/NST) | Neural Style Transfer. Turns photos into paintings. |
-| ★-2 | [**Terminal_Photo_Viewer**](https://github.com/shuvoxcd01/Terminal_Photo_Viewer) | View photos *in the terminal*. Peak retro. |
-| ★-3 | [**Simple_Clock**](https://github.com/shuvoxcd01/Simple_Clock) | A clock drawn by a turtle. Literally. |
-| ★-4 | [**gotcha**](https://github.com/shuvoxcd01/gotcha) | Computer-vision attendance system. Nobody skips class on this watch. |
-
-</details>
-
-<img src="assets/divider.svg" width="100%" alt=""/>
-
-## 🎮 CHEAT CODES
-
-<details>
-<summary><code>↑ ↑ ↓ ↓ ← → ← → B A</code></summary>
-<br/>
-
-```diff
-+ CHEAT ACTIVATED: INFINITE CURIOSITY
-+ Fun fact: chess is the reason I got into AI. Now my chess engines beat me,
-+ my RL agents beat Atari, and I am mostly here for moral support.
-```
-
-</details>
-
-<details>
-<summary><code>IDDQD</code></summary>
-<br/>
-
-```diff
-+ GOD MODE: ON
-- Side effect: model still diverges at step 3,141,592.
-+ Fix: lower the learning rate, drink tea, try again.
-```
-
-</details>
-
-<details>
-<summary><code>sudo make me a sandwich</code></summary>
-<br/>
-
-```diff
-- ERROR: reward function did not specify "sandwich".
-+ Agent learned to make an empty plate instead. Technically optimal.
-```
+| 1 | [**NST**](https://github.com/shuvoxcd01/NST) | Neural Style Transfer: turns photos into paintings |
+| 2 | [**Terminal_Photo_Viewer**](https://github.com/shuvoxcd01/Terminal_Photo_Viewer) | View photos right in the terminal |
+| 3 | [**Simple_Clock**](https://github.com/shuvoxcd01/Simple_Clock) | A clock drawn with Python's turtle library |
+| 4 | [**gotcha**](https://github.com/shuvoxcd01/gotcha) | A computer-vision smart attendance system |
 
 </details>
 
 <img src="assets/divider.svg" width="100%" alt=""/>
 
 ## 🐍 HIGH SCORES
+
+> My GitHub activity. The snake eats my contribution graph, one commit at a time.
 
 <div align="center">
 
