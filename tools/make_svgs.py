@@ -23,13 +23,13 @@ STATS = [  # (label, value out of 100, bar colour)
     ("PATIENCE FOR TRAINING RUNS", 64, "#ff7a00"),
     ("SLEEP SCHEDULE", 9, "#ff3355"),
 ]
-ACHIEVEMENTS = [  # (fun title, real title lines, issuer, gamerscore, icon, colour)
-    ("HELLO, BELLMAN", ["FUNDAMENTALS OF", "REINFORCEMENT LEARNING"], "COURSERA · U. OF ALBERTA", 100, "trophy", "#39ff14"),
-    ("NEAR-OPTIMAL", ["PREDICTION AND CONTROL WITH", "FUNCTION APPROXIMATION"], "COURSERA · U. OF ALBERTA", 100, "trophy", "#00e5ff"),
-    ("FINAL BOSS DEFEATED", ["A COMPLETE REINFORCEMENT", "LEARNING SYSTEM (CAPSTONE)"], "COURSERA · U. OF ALBERTA", 250, "trophy", "#ff2bd6"),
-    ("HUGGED BY A FACE", ["HUGGING FACE DEEP", "REINFORCEMENT LEARNING COURSE"], "HUGGING FACE", 150, "trophy", "#ffd400"),
-    ("PARTY LEADER", ["CODE IN PLACE", "SECTION LEADER"], "STANFORD CODE IN PLACE", 200, "star", "#ff7a00"),
-    ("DEAN'S LIST", ["DEAN'S LIST HONORS"], "HONORS & AWARDS", 150, "star", "#c9c2ff"),
+ACHIEVEMENTS = [  # (title lines, issuer, kind, icon, colour)
+    (["FUNDAMENTALS OF", "REINFORCEMENT LEARNING"], "COURSERA · U. OF ALBERTA", "CERTIFICATION", "trophy", "#39ff14"),
+    (["PREDICTION AND CONTROL WITH", "FUNCTION APPROXIMATION"], "COURSERA · U. OF ALBERTA", "CERTIFICATION", "trophy", "#00e5ff"),
+    (["A COMPLETE REINFORCEMENT", "LEARNING SYSTEM (CAPSTONE)"], "COURSERA · U. OF ALBERTA", "CERTIFICATION", "trophy", "#ff2bd6"),
+    (["HUGGING FACE DEEP", "REINFORCEMENT LEARNING", "COURSE"], "HUGGING FACE", "CERTIFICATION", "trophy", "#ffd400"),
+    (["CODE IN PLACE", "SECTION LEADER"], "STANFORD CODE IN PLACE", "CERTIFICATION", "star", "#ff7a00"),
+    (["DEAN'S LIST HONORS"], "ACADEMIC AWARD", "HONOR", "star", "#c9c2ff"),
 ]
 SPECIAL_MOVES = [
     "POLICY GRADIENT PUNCH",
@@ -378,29 +378,27 @@ def achievements():
     w = 840
     cols, gap, top = 3, 18, 64
     cw = (w - 2 * 24 - (cols - 1) * gap) // cols
-    ch = 132
+    ch = 162
     rows_n = (len(ACHIEVEMENTS) + cols - 1) // cols
     h = top + rows_n * (ch + gap) + 30
-    total = sum(a[3] for a in ACHIEVEMENTS)
     cards = []
-    for i, (fun, real, issuer, pts, icon, col) in enumerate(ACHIEVEMENTS):
+    for i, (title, issuer, kind, icon, col) in enumerate(ACHIEVEMENTS):
         x = 24 + (i % cols) * (cw + gap)
         y = top + (i // cols) * (ch + gap)
         delay = 0.5 + i * 0.6
         grid = TROPHY if icon == "trophy" else STAR
-        real_lines = "".join(
-            f'<text x="{x + 16}" y="{y + 78 + j * 15}" fill="#c9c2ff" font-size="11">{escape(line)}</text>'
-            for j, line in enumerate(real)
+        title_lines = "".join(
+            f'<text x="{x + 16}" y="{y + 88 + j * 17}" fill="#ffffff" font-size="13">{escape(line)}</text>'
+            for j, line in enumerate(title)
         )
         cards.append(f"""<g class="card" style="animation-delay:{delay:.1f}s">
 <rect x="{x}" y="{y}" width="{cw}" height="{ch}" fill="#120a33" stroke="{col}" stroke-width="3"/>
 <rect x="{x + 12}" y="{y + 12}" width="56" height="52" fill="#07021a"/>
 <g class="shine" style="animation-delay:{delay + 0.3:.1f}s">{pixels(grid, x + 18, y + 16, 4, col)}</g>
-<text x="{x + 80}" y="{y + 30}" fill="{col}" font-size="10" letter-spacing="1">ACHIEVEMENT UNLOCKED</text>
-<text x="{x + 80}" y="{y + 52}" fill="#ffffff" font-size="14">{escape(fun)}</text>
-{real_lines}
-<text x="{x + 16}" y="{y + ch - 12}" fill="#7b5cff" font-size="10">{escape(issuer)}</text>
-<text x="{x + cw - 14}" y="{y + ch - 12}" fill="{col}" font-size="13" text-anchor="end">+{pts}G</text>
+<text x="{x + 80}" y="{y + 32}" fill="{col}" font-size="12" letter-spacing="1">{kind}</text>
+<text x="{x + 80}" y="{y + 52}" fill="#c9c2ff" font-size="10">{escape(issuer)}</text>
+{title_lines}
+<text x="{x + 16}" y="{y + ch - 12}" fill="{col}" font-size="11">✔ UNLOCKED</text>
 </g>""")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Achievements board: five certifications and Dean's List honors">
 <defs>{scanlines_defs(w, h)}</defs>
@@ -416,8 +414,8 @@ text{{font-family:{MONO};font-weight:bold}}
 @keyframes fl{{from{{opacity:.9}}to{{opacity:1}}}}
 </style>
 <rect width="{w}" height="{h}" fill="#07021a"/>
-<text x="24" y="40" fill="#ffd400" font-size="20" letter-spacing="3">TROPHY ROOM</text>
-<text x="{w - 24}" y="40" fill="#39ff14" font-size="16" text-anchor="end">{len(ACHIEVEMENTS)}/{len(ACHIEVEMENTS)} · {total}G</text>
+<text x="24" y="40" fill="#ffd400" font-size="20" letter-spacing="3">CERTIFICATIONS &amp; HONORS</text>
+<text x="{w - 24}" y="40" fill="#39ff14" font-size="16" text-anchor="end">{len(ACHIEVEMENTS)}/{len(ACHIEVEMENTS)} UNLOCKED</text>
 {''.join(cards)}
 <g class="blink"><text x="{w // 2}" y="{h - 12}" fill="#ffffff" font-size="12" text-anchor="middle">★ 100% COMPLETION ★</text></g>
 {crt_overlay(w, h)}
